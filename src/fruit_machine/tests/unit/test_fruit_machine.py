@@ -4,7 +4,6 @@ import unittest
 from components.fruit_machine import FruitMachine
 from components.reward_evaluator import RewardEvaluator
 from components.slot import Slot
-from components.spin_result import SpinResult
 
 def preset_slot(colour:str) -> Slot:
     '''Creates a slot with only one option, to allow for set inputs in tests'''
