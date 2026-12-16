@@ -28,14 +28,21 @@ class FullHouse(Combo):
 
 
 class SmallPrize(Combo):
-    def __init__(self):
+    def __init__(self, required_adjacent: int = 2):
         self.type = "Small Prize"
         self.reward = SinglePlayMult(5)
+        self.required_adjacent = required_adjacent
 
     def evaluate(self, colours):
+        running = 1
         for i in range(1, len(colours)):
             if colours[i] == colours[i - 1]:
-                return True
+                running += 1
+                if running == self.required_adjacent:
+                    return True
+
+            else:
+                running = 1
 
         return False
 

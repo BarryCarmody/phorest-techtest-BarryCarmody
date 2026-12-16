@@ -10,3 +10,10 @@ class TestSlot(unittest.TestCase):
         slot = Slot(COLOURS, random.Random(1))
         for _ in range(50):
             self.assertIn(slot.spin(), COLOURS)
+
+
+    def test_variable_colour_input(self):
+        colours = ["Pink", "red", "A", "Piano", "Orange", "Lime", "pink"]
+        slot = Slot(colours, random.Random(2))
+        for _ in range(50):
+            self.assertIn(slot.spin(), colours)
