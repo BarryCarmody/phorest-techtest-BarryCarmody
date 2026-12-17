@@ -23,3 +23,5 @@ jobs:
         run: docker build -t fruit-machine .
       - name: Run unit tests inside container
         run: docker run --rm fruit-machine python -m unittest discover -s tests/unit -t . -v
+      - name: Smoke test container startup
+        run: docker run --rm fruit-machine python __main__.py </dev/null
