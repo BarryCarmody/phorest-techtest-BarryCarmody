@@ -1,4 +1,5 @@
 **/__[pycache]__
 .git
 .github
+logs/
 README.md
