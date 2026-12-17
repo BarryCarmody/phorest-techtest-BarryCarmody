@@ -4,7 +4,7 @@ from components.payout_method import PayoutMethod, PercentagePayout, SinglePlayM
 class Combo(ABC):
     """ Determine if slots matches a set combo"""
     @abstractmethod
-    def evaluate(self, colours: tuple[str, ...]):
+    def evaluate(self, colours: tuple[str, ...]) -> bool:
         pass
 
 
@@ -13,7 +13,7 @@ class JackPot(Combo):
         self.type = "Jackpot"
         self.reward = PercentagePayout(100)
 
-    def evaluate(self, colours):
+    def evaluate(self, colours) -> bool:
         return len(set(colours)) == 1
 
 
@@ -23,7 +23,7 @@ class FullHouse(Combo):
         self.reward = PercentagePayout(50)
 
     
-    def evaluate(self, colours):
+    def evaluate(self, colours) -> bool:
         return len(set(colours)) == len(colours)
 
 
@@ -33,7 +33,7 @@ class SmallPrize(Combo):
         self.reward = SinglePlayMult(5)
         self.required_adjacent = required_adjacent
 
-    def evaluate(self, colours):
+    def evaluate(self, colours) -> bool:
         running = 1
         for i in range(1, len(colours)):
             if colours[i] == colours[i - 1]:
@@ -52,5 +52,5 @@ class Miss(Combo):
         self.type = "Miss"
         self.reward = SinglePlayMult(0)
     
-    def evaluate(self, colours):
+    def evaluate(self, colours) -> bool:
         return True

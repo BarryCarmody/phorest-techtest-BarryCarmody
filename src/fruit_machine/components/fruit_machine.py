@@ -19,5 +19,5 @@ class FruitMachine:
         slot_result = tuple(slot.spin() for slot in self.slots)
         combo = self.reward_evaluator.determine_reward(slot_result)
         reward = combo.reward.calculate(self.pot.balance, self.pot.cost_to_play)
-        logger.info("spin colours= %s combo= %s", " | ".join(slot_result), combo.type)
+        logger.info("spin colours= %s combo= %s", "|".join(slot_result), combo.type)
         return SpinResult(slot_result, combo, self.pot.payout(reward))

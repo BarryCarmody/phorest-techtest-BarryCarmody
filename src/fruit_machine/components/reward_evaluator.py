@@ -5,7 +5,7 @@ class RewardEvaluator:
     def __init__(self, combo_priorities: tuple[Combo]):
         self.combo_priorities = combo_priorities
     
-    def determine_reward(self, colours: tuple[str, ...]):
+    def determine_reward(self, colours: tuple[str, ...]) -> Combo:
         for combo in self.combo_priorities:
             if combo.evaluate(colours):
                 return combo
