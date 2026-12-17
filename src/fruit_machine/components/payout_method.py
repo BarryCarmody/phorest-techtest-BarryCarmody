@@ -1,8 +1,9 @@
-from abc import ABC
+from abc import ABC, abstractmethod
 
 class PayoutMethod(ABC):
     ''' Calculate the payout for a given result '''
-    def calculate(pot = 10000, cost_to_play = 100) -> int:
+    @abstractmethod
+    def calculate(self, pot = 10000, cost_to_play = 100) -> int:
         pass
 
 

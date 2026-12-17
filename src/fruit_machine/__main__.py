@@ -44,7 +44,7 @@ def main() -> None:
         raise ValueError("No duplicate colours allowed")
 
     if args.k < 2:
-        raise ValueError("k need s to be at least 2")
+        raise ValueError("k needs to be at least 2")
     machine = build_machine(args.slots, args.colours, args.k)
 
     print("Machine Balance is: ", machine.pot.balance, "Accumulated Free Spins: ", machine.pot.free_spins)
@@ -56,6 +56,8 @@ def main() -> None:
         print(f"Cash Paid Out: {result.reward.cash}, Free Spins Earned: {result.reward.free_spins}")
         print()
         print("Machine Balance is: ", machine.pot.balance, "Accumulated Free Spins: ", machine.pot.free_spins)
+
+    print("\nExiting Fruit Machine")
 
 if __name__ == "__main__":
     main()
